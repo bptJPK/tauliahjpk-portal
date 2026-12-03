@@ -1,389 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Tauliah JPK - Hab Aplikasi & Rujukan</title>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-navy: #102a43;
-            --primary-blue: #1e3a8a;
-            --accent-blue: #2563eb;
-            --hover-blue: #1d4ed8;
-            --bg-body: #f8fafc;
-            --card-bg: #ffffff;
-            --border-subtle: #e2e8f0;
-            --text-heading: #0f172a;
-            --text-body: #334155;
-            --text-muted: #64748b;
-            --badge-bg: #f1f5f9;
-            --badge-text: #94a3b8;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103b80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23103b80%27/%3E%3Cpath d=%27M6 22 12 9 16 17 20 9 26 22 21 27 16 22 11 27Z%27 fill=%27white%27/%3E%3C/svg%3E">
+<title>Tauliah JPK | Aplikasi Bantuan Pentauliahan</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#102a43;
+  --blue:#103b80;
+  --blue-2:#1c4f9c;
+  --gold:#d79a13;
+  --muted:#53657b;
+  --line:#d6e2ef;
+  --soft:#f6faff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--navy);
+  background:linear-gradient(155deg,#f9fbfe 18%,#edf5ff 55%,#fff 100%);
+}
+.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+header{padding-top:30px}
+.wave{position:absolute;inset:0 0 auto;width:100%;height:210px;z-index:-1;pointer-events:none}
+main{position:relative;isolation:isolate;flex:1;display:flex;align-items:center;padding:88px 0 76px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.app{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  text-decoration:none;
+  color:var(--navy);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  min-height:300px;
+  padding:34px 20px 26px;
+  box-shadow:0 12px 25px rgba(22,58,101,.06);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.app:hover{transform:translateY(-4px);border-color:#83a9d8;box-shadow:0 16px 30px rgba(22,58,101,.10)}
+.app:focus-visible{outline:3px solid #2563eb;outline-offset:4px}
+.tile{display:grid;place-items:center;width:92px;height:92px;border-radius:23px;background:linear-gradient(140deg,#edf6ff,#dceafb);color:var(--blue);margin-bottom:24px}
+.tile svg{width:62px;height:62px}
+.app h2{font-size:clamp(18px,2vw,24px);line-height:1.25;letter-spacing:-.4px;margin:0 0 10px;font-weight:780}
+.app p{font-size:15px;color:var(--muted);margin:0 0 24px}
+.arrow{margin-top:auto;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#e6f0fc;color:var(--blue)}
+.arrow svg{width:23px;height:23px}
+footer{text-align:center;padding:20px 0 26px;color:var(--muted);font-size:13px}
+footer .wrap{border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:780px){
+  .wrap{width:calc(100% - 32px)}
+  main{padding:36px 0}
+  .apps{grid-template-columns:1fr;gap:12px}
+  .app{min-height:0;display:grid;grid-template-columns:65px 1fr 32px;grid-template-rows:auto auto;column-gap:14px;text-align:left;align-items:center;padding:18px 14px}
+  .tile{width:65px;height:65px;border-radius:15px;margin:0;grid-row:1/3}
+  .tile svg{width:45px;height:45px}
+  .app h2{font-size:18px;margin:0;align-self:end}
+  .app p{font-size:13px;margin:4px 0 0;align-self:start;grid-column:2}
+  .arrow{width:32px;height:32px;margin:0;grid-column:3;grid-row:1/3}
+  .wave{height:120px}
+}
+@media(prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-body);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Top Navigation Bar */
-        .top-navbar {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .brand-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .brand-icon-badge {
-            height: 40px;
-            width: 40px;
-            border-radius: 10px;
-            background: #eff6ff;
-            color: var(--accent-blue);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            border: 1px solid #bfdbfe;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .brand-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: var(--primary-navy);
-            line-height: 1.2;
-        }
-
-        .brand-title span {
-            color: #d97706; /* Gold accent */
-        }
-
-        .brand-sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-
-        /* Main Workspace Container */
-        .main-container {
-            max-width: 1200px;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
-            flex: 1;
-            width: 100%;
-        }
-
-        .page-header {
-            margin-bottom: 2rem;
-        }
-
-        .page-header h1 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: -0.5px;
-        }
-
-        .page-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-top: 0.35rem;
-        }
-
-        /* 3-Column Grid */
-        .portal-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            align-items: stretch;
-        }
-
-        @media (max-width: 960px) {
-            .portal-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .column-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .column-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-        }
-
-        .column-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #f1f5f9;
-            margin-bottom: 1.25rem;
-        }
-
-        .column-icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-        }
-
-        /* Icon Colors */
-        .col-umum .column-icon-box { background: #e0f2fe; color: #0284c7; }
-        .col-slapb .column-icon-box { background: #fef3c7; color: #d97706; }
-        .col-adi .column-icon-box { background: #dbeafe; color: #2563eb; }
-
-        .column-header-title,
-        .column-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--primary-navy);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Menu Item List */
-        .menu-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            flex: 1;
-        }
-
-        .menu-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.85rem 1rem;
-            text-decoration: none;
-            color: var(--text-body);
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 8px;
-            background: #f8fafc;
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-        }
-
-        .menu-link i {
-            font-size: 1.1rem;
-            width: 20px;
-            text-align: center;
-            color: var(--text-muted);
-            transition: color 0.2s ease;
-        }
-
-        .menu-link:hover {
-            background: #eff6ff;
-            color: var(--accent-blue);
-            border-color: #bfdbfe;
-            transform: translateX(4px);
-        }
-
-        .menu-link:hover i {
-            color: var(--accent-blue);
-        }
-
-        /* Special active card styling */
-        .menu-link.active-app {
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.08);
-            color: var(--primary-blue);
-        }
-
-        .menu-link.active-app i {
-            color: #2563eb;
-        }
-
-        .badge-status {
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 20px;
-            margin-left: auto;
-            font-weight: 600;
-        }
-
-        .badge-upcoming {
-            background-color: var(--badge-bg);
-            color: var(--badge-text);
-        }
-
-        .badge-online,
-        .badge-active {
-            background-color: #dcfce7;
-            color: #15803d;
-        }
-
-        /* Bottom Footer */
-        .footer-banner {
-            background: #ffffff;
-            border-top: 1px solid var(--border-subtle);
-            padding: 1.5rem 1rem;
-            text-align: center;
-            margin-top: auto;
-        }
-
-        .footer-note {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-    </style>
+/* Industrial identity: all frame details are CSS, not a banner image. */
+header{padding-top:30px}
+.brand{position:relative;display:inline-flex;align-items:center;max-width:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;isolation:isolate}
+.brand-left{position:relative;display:flex;align-items:center;gap:0;padding:5px 0;max-width:100%}
+.logo-shell{position:relative;z-index:2;width:126px;height:126px;border:4px solid #0c418b;background:white;border-radius:50%;box-shadow:0 4px 0 #c6d8ed,0 9px 18px #153b6920;overflow:hidden;flex:none}
+.logo{width:68px;height:96px;object-fit:contain;display:block}
+.brand-copy{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:116px;margin-left:-24px;padding:16px 28px 16px 44px;border:3px solid #0c418b;border-radius:0 32px 32px 0;background:linear-gradient(135deg,#fff 25%,#edf5ff 100%);box-shadow:inset 0 0 0 3px white,inset 0 0 0 4px #d0e2f7,0 5px 15px #153b6912;min-width:0}
+.brand-copy::before,.brand-copy::after{content:"";position:absolute;left:34px;width:58px;height:7px;transform:skewX(-40deg);background:linear-gradient(90deg,#0c418b 0 63%,#fff 63% 69%,#e6a51b 69% 92%,#fff 92%);pointer-events:none}
+.brand-copy::before{top:-4px}.brand-copy::after{bottom:-4px}
+.brand h1{font-size:clamp(23px,3.3vw,38px);line-height:1.05;margin:0 0 9px;font-weight:850;letter-spacing:-.7px;white-space:nowrap}
+.brand h1 span{color:#b77b08}
+.subtitle{display:flex;align-items:center;gap:9px;max-width:100%;background:linear-gradient(180deg,#22549a,#103b80);border-radius:20px;padding:7px 13px;color:white;font-weight:650;font-size:clamp(12px,1.45vw,16px);box-shadow:0 3px 8px #103b8020;line-height:1.3}
+.subtitle svg{width:23px;height:23px;flex:none;box-sizing:content-box;padding-right:9px;border-right:1px solid #b6d1f1}
+@media(max-width:780px){header{padding-top:18px}.brand,.brand-left{max-width:100%}.brand-left{gap:0}.logo-shell{width:90px;height:90px;border-width:3px}.logo{width:47px;height:67px}.brand-copy{margin-left:-17px;padding:12px 15px 12px 30px;min-height:84px;border-width:2px;border-radius:0 22px 22px 0}.brand h1{font-size:clamp(18px,5vw,27px);margin-bottom:6px}.subtitle{font-size:clamp(10px,2.8vw,13px);padding:5px 8px;gap:5px}.subtitle svg{width:18px;height:18px;padding-right:5px}.brand-copy::before,.brand-copy::after{left:25px;width:38px;height:5px}.brand-copy::before{top:-3px}.brand-copy::after{bottom:-3px}}
+@media(max-width:350px){.logo-shell{width:72px;height:72px}.logo{width:39px;height:55px}.brand-copy{padding-left:25px;padding-right:9px;min-height:76px}.subtitle svg{width:15px;height:15px}.brand h1{font-size:18px}}
+/* Centered identity and emblem */
+header.wrap{display:flex;justify-content:center}
+.logo-shell{display:grid;place-items:center}
+.logo{width:72px;height:96px;object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:780px){.logo{width:49px;height:66px}}
+@media(max-width:350px){.logo{width:39px;height:53px}}
+</style>
 </head>
 <body>
-
-    <!-- Top Navbar Ringkas -->
-    <header class="top-navbar">
-        <a href="/" class="brand-container">
-            <div class="brand-icon-badge">
-                <i class="fa-solid fa-shapes"></i>
-            </div>
-            <div class="brand-text">
-                <div class="brand-title">TAULIAH <span>JPK</span></div>
-                <div class="brand-sub">Sistem Pengurusan & Alatan Latihan</div>
-            </div>
-        </a>
-    </header>
-
-    <!-- Main Content -->
-    <main class="main-container">
-        <div class="page-header">
-            <h1>Portal Aplikasi & Rujukan Tauliah JPK</h1>
-            <p>Pilih sistem kalkulator atau instrumen pentauliahan yang berkaitan.</p>
+<header class="wrap">
+  <div class="brand">
+    <div class="brand-left">
+      <div class="logo-shell">
+        <img class="logo" src="data:image/webp;base64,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" alt="Logo JPK" width="110" height="168">
+      </div>
+      <div class="brand-copy">
+        <h1>TAULIAH <span>JPK</span></h1>
+        <div class="subtitle">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 8V4m-8 20-2 5 8-5h9a6 6 0 0 0 6-6v-4a6 6 0 0 0-6-6H9a6 6 0 0 0-6 6v4a6 6 0 0 0 5 6Z"/><path d="M9 16q3-5 6 0m3 0q3-5 6 0"/><circle cx="16" cy="3" r="1" fill="currentColor"/></svg>
+          Aplikasi Bantuan Pentauliahan
         </div>
-
-        <section class="portal-grid">
-
-            <!-- Kolum 1: UMUM -->
-            <div class="column-card col-umum">
-                <div class="column-header">
-                    <div class="column-icon-box"><i class="fa-solid fa-layer-group"></i></div>
-                    <div class="column-title">UMUM</div>
-                </div>
-                <ul class="menu-list">
-                    <li>
-                        <!-- Pautan ke Kalkulator Tauliah Utama -->
-                        <a href="/kalkulator" class="menu-link active-app">
-                            <i class="fa-solid fa-calculator"></i>
-                            <span>Kalkulator Tauliah</span>
-                            <span class="badge-status badge-online">Aktif</span>
-                        </a>
-                    </li>
-                    <li>
-                        <!-- Pautan ke Mapping Kit -->                        
-                       <a href="/mapping" class="menu-link active-app">
-                            <i class="fa-solid fa-map-location-dot"></i>
-                            <span>Pemetaan Agensi</span>
-                            <span class="badge-status badge-online">Aktif</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="menu-link">
-                            <i class="fa-solid fa-bullhorn"></i>
-                            <span>Pengumuman</span>
-                            <span class="badge-status badge-upcoming">Akan Datang</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Kolum 2: SLaPB -->
-            <div class="column-card col-slapb">
-                <div class="column-header">
-                    <div class="column-icon-box"><i class="fa-solid fa-building-columns"></i></div>
-                    <div class="column-title">SLaPB</div>
-                </div>
-                <ul class="menu-list">
-                    <li>
-                        <a href="#" class="menu-link">
-                            <i class="fa-solid fa-file-circle-check"></i>
-                            <span>Instrumen COPTPA</span>
-                            <span class="badge-status badge-upcoming">Akan Datang</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="menu-link">
-                            <i class="fa-solid fa-bullhorn"></i>
-                            <span>Pengumuman</span>
-                            <span class="badge-status badge-upcoming">Akan Datang</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Kolum 3: ADI -->
-            <div class="column-card col-adi">
-                <div class="column-header">
-                    <div class="column-icon-box"><i class="fa-solid fa-calculator"></i></div>
-                    <div class="column-title">ADI</div>
-                </div>
-                <ul class="menu-list">
-                    <li>
-                        <!-- Pautan ke Kalkulator ADI -->
-                        <a href="/kalkulatorADI" class="menu-link active-app">
-                            <i class="fa-solid fa-calculator"></i>
-                            <span>Kalkulator ADI</span>
-                            <span class="badge-status badge-online">Aktif</span>
-                        </a>
-                    </li>
-                   
-                </ul>
-            </div>
-
-        </section>
-    </main>
-
-    <!-- Footer Ringkas -->
-    <footer class="footer-banner">
-        <div class="footer-note">
-            &copy; 2026 Bahagian Pentauliahan, BPT / JPK
-        </div>
-    </footer>
-
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <svg class="wave" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#e4effd" d="M0 0C420 150 680 185 1050 72S1440 20 1440 20V75C1020 165 820 232 460 155S0 62 0 62Z"/>
+    <path fill="#f8e8bd" d="M1000 92Q1230 4 1440 0V32Q1230 40 1000 92Z"/>
+  </svg>
+  <nav class="wrap apps" aria-label="Aplikasi utama">
+    <a class="app" href="https://tauliahjpk.fyi/kalkulator">
+      <span class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="5" width="38" height="54" rx="6" fill="#14529c" stroke="#103b80"/><rect x="19" y="11" width="26" height="13" rx="2" fill="#e9f4ff" stroke="none"/><circle cx="22" cy="32" r="3" fill="#e9f4ff" stroke="none"/><circle cx="32" cy="32" r="3" fill="#e9f4ff" stroke="none"/><circle cx="42" cy="32" r="3" fill="#e9f4ff" stroke="none"/><circle cx="22" cy="42" r="3" fill="#e9f4ff" stroke="none"/><circle cx="32" cy="42" r="3" fill="#e9f4ff" stroke="none"/><circle cx="42" cy="42" r="3" fill="#e9f4ff" stroke="none"/><circle cx="22" cy="52" r="3" fill="#e9f4ff" stroke="none"/><circle cx="32" cy="52" r="3" fill="#e9f4ff" stroke="none"/><circle cx="42" cy="52" r="3" fill="#e9f4ff" stroke="none"/></svg></span>
+      <h2>Kalkulator Tauliah</h2>
+      <p>Pengiraan keperluan pentauliahan</p>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="app" href="https://tauliahjpk.fyi/kalkulatorADI">
+      <span class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="50" height="44" rx="5"/><path d="M7 25h50M19 7v11M45 7v11"/><path d="M15 34h17" stroke="#14529c" stroke-width="6"/><path d="M28 43h19m-4 8h8" stroke="#e6a51b" stroke-width="5"/></svg></span>
+      <h2>Kalkulator ADI (+Gantt)</h2>
+      <p>Jadual &amp; perancangan ADI</p>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="app" href="https://tauliahjpk.fyi/mapping">
+      <span class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 24 16-8 18 9 16-8v33l-16 8-18-9-16 8ZM23 16v33m18-24v33"/><path d="M32 5a13 13 0 0 0-13 13c0 9 13 23 13 23s13-14 13-23A13 13 0 0 0 32 5Z" fill="#e6a51b" stroke="#fff" stroke-width="1.5"/><circle cx="32" cy="18" r="5" fill="white" stroke="none"/></svg></span>
+      <h2>Pemetaan Agensi</h2>
+      <p>Rujukan pemetaan agensi</p>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </nav>
+</main>
+<footer><div class="wrap">&copy; 2026 Bahagian Pentauliahan, BPT / JPK</div></footer>
 </body>
 </html>
